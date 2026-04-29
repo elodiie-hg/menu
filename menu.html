@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buffet à Volonté — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #faf7f2;
+    --warm: #f5efe6;
+    --accent: #c8622a;
+    --accent-light: #f2e0d0;
+    --muted: #8a7b6a;
+    --border: rgba(26,18,8,0.1);
+    --card-bg: #ffffff;
+    --red: #b83232;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    padding: 4rem 1.5rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200,98,42,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-jp {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2vw, 15px);
+    letter-spacing: 0.35em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: rgba(250,247,242,0.5);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .hero-line {
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 1.5rem auto;
+  }
+
+  /* ─── NAV TABS ─── */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    border-bottom: 1px solid rgba(250,247,242,0.08);
+  }
+
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .nav-tabs::-webkit-scrollbar { display: none; }
+
+  .nav-tab {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 14px 18px 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,247,242,0.45);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-tab:hover { color: rgba(250,247,242,0.85); }
+
+  .nav-tab.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  /* ─── MAIN LAYOUT ─── */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+  }
+
+  /* ─── SECTION ─── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    padding: 3rem 0 1.5rem;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .section-header .jp-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── SUB-SECTION ─── */
+  .sub-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2rem 0 1rem;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  /* ─── GRID ─── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .grid-sm {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  /* ─── CARD ─── */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(26,18,8,0.1);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    background: var(--warm);
+  }
+
+  .card-img-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img-placeholder svg {
+    width: 32px; height: 32px;
+    opacity: 0.25;
+  }
+
+  .card-body {
+    padding: 12px 14px 14px;
+  }
+
+  .card-num {
+    font-size: 25px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .card-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  .card-badge.warn {
+    background: #fef3cd;
+    color: #856404;
+  }
+
+  /* ─── SAUCE GRID ─── */
+  .sauce-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .sauce-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sauce-letter {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .sauce-name { font-size: 13px; font-weight: 400; }
+
+  /* ─── NOTE BOX ─── */
+  .note {
+    background: var(--warm);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 1rem;
+    line-height: 1.6;
+  }
+
+  .note strong { color: var(--accent); font-weight: 500; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,247,242,0.4);
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 500px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .sauce-grid { grid-template-columns: repeat(2, 1fr); }
+    .section-header { padding: 2rem 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-jp">HOKIKO</p>
+  <h1>Buffet à Volonté</h1>
+  <p class="hero-sub">Menu complet</p>
+  <div class="hero-line"></div>
+</header>
+
+<nav class="nav-wrap">
+  <div class="nav-tabs" id="nav-tabs">
+    <button class="nav-tab active" data-section="entrees">Entrées</button>
+    <button class="nav-tab" data-section="wok">Wok</button>
+    <button class="nav-tab" data-section="yakitori">Yakitori</button>
+    <button class="nav-tab" data-section="maki">Maki & California</button>
+    <button class="nav-tab" data-section="temaki">Temaki</button>
+    <button class="nav-tab" data-section="sushi">Sushis</button>
+    <button class="nav-tab" data-section="dessert">Desserts</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ═══════════════ ENTRÉES ═══════════════ -->
+  <section id="sec-entrees" class="section active">
+    <div class="section-header">
+      <h2>Entrées & Accompagnements</h2>
+      <span class="jp-label">前菜</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/1.jpg" alt="Misoshiru" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  1</div>
+          <div class="card-name">Misoshiru</div>
+          <div class="card-desc">Soupe japonaise</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/2.jpg" alt="Salade de choux" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  2</div>
+          <div class="card-name">Salade de choux</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/5.jpg" alt="Edamame" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  5</div>
+          <div class="card-name">Edamame</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/6.jpg" alt="Riz nature" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  6</div>
+          <div class="card-name">Riz nature</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/7.jpg" alt="Riz vinaigré" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  7</div>
+          <div class="card-name">Riz vinaigré</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/8.jpg" alt="Gyozas" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  8</div>
+          <div class="card-name">Gyozas</div>
+          <div class="card-desc">3 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/10.jpg" alt="Tempura" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  10</div>
+          <div class="card-name">Tempura</div>
+          <div class="card-desc">3 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/11.jpg" alt="Nems poulet" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  11</div>
+          <div class="card-name">Nems poulet</div>
+          <div class="card-desc">2 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/5A.jpg" alt="Riz sauté" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  5A</div>
+          <div class="card-name">Riz sauté</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/Y1.jpg" alt="Nouilles sautées" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  Y1</div>
+          <div class="card-name">Nouilles sautées</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/C11.jpg" alt="Poulet pané" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  C11</div>
+          <div class="card-name">Poulet pané</div>
+          <div class="card-desc">6 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/C11B.jpg" alt="Ailes de poulet frits" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  C11B</div>
+          <div class="card-name">Ailes de poulet frits</div>
+          <div class="card-desc">2 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/12A.jpg" alt="Anneaux frits au calamar" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  12A</div>
+          <div class="card-name">Anneaux frits au calamar</div>
+          <div class="card-desc">3 pièces</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ WOK ═══════════════ -->
+  <section id="sec-wok" class="section">
+    <div class="section-header">
+      <h2>Wok</h2>
+      <span class="jp-label">炒め物</span>
+    </div>
+
+    
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/B1.jpg" alt="Wok Poulet" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  B1</div>
+          <div class="card-name">Poulet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/B2.jpg" alt="Wok Bœuf" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  B2</div>
+          <div class="card-name">Bœuf</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/B3.jpg" alt="Wok Crevettes" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  B3</div>
+          <div class="card-name">Crevettes</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/B4.jpg" alt="Wok Légumes" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  B4</div>
+          <div class="card-name">Légumes</div>
+          <div class="card-desc">Soja</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/B5.jpg" alt="Wok Crevettes sel et poivre" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  B5</div>
+          <div class="card-name">Crevettes sel & poivre</div>
+        </div>
+      </div>
+
+    </div>
+
+    <p class="sub-label">Choisissez votre sauce</p>
+    <div class="sauce-grid">
+      <div class="sauce-card"><span class="sauce-letter">A</span><span class="sauce-name">Nature</span></div>
+      <div class="sauce-card"><span class="sauce-letter">B</span><span class="sauce-name">Soja salé</span></div>
+      <div class="sauce-card"><span class="sauce-letter">C</span><span class="sauce-name">Aigre douce</span></div>
+      <div class="sauce-card"><span class="sauce-letter">D</span><span class="sauce-name">Piquante</span></div>
+      <div class="sauce-card"><span class="sauce-letter">E</span><span class="sauce-name">Thaïlandaise</span></div>
+      <div class="sauce-card"><span class="sauce-letter">F</span><span class="sauce-name">Curry</span></div>
+      <div class="sauce-card"><span class="sauce-letter">G</span><span class="sauce-name">Saté</span></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ YAKITORI ═══════════════ -->
+  <section id="sec-yakitori" class="section">
+    <div class="section-header">
+      <h2>Yakitori</h2>
+      <span class="jp-label">焼き鳥</span>
+    </div>
+    <div class="note">Brochettes servies par <strong>2 pièces</strong></div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/41.jpg" alt="Negima" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  41</div>
+          <div class="card-name">Negima</div>
+          <div class="card-desc">Cuisse de poulet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/42.jpg" alt="Tsukune" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  42</div>
+          <div class="card-name">Tsukune</div>
+          <div class="card-desc">Boulettes de poulet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/44.jpg" alt="Teba" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  44</div>
+          <div class="card-name">Teba</div>
+          <div class="card-desc">Ailes de poulet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/45.jpg" alt="Cheese Bœuf Fromage" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  45</div>
+          <div class="card-name">Cheese</div>
+          <div class="card-desc">Bœuf fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/46.jpg" alt="Niku Bœuf" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  46</div>
+          <div class="card-name">Niku</div>
+          <div class="card-desc">Bœuf</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/49.jpg" alt="Shake Saumon" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  49</div>
+          <div class="card-name">Shake</div>
+          <div class="card-desc">Saumon</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ MAKI & CALIFORNIA ═══════════════ -->
+  <section id="sec-maki" class="section">
+    <div class="section-header">
+      <h2>Maki & California</h2>
+      <span class="jp-label">巻き寿司</span>
+    </div>
+    <div class="note">Servis par <strong>6 pièces</strong></div>
+    <div class="grid grid-sm">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/23.jpg" alt="Tekka maki" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  23</div>
+          <div class="card-name">Tekka maki</div>
+          <div class="card-desc">Thon rouge</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/23A.jpg" alt="Tekka cheese" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  23A</div>
+          <div class="card-name">Tekka cheese</div>
+          <div class="card-desc">Thon fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/24.jpg" alt="Shake" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  24</div>
+          <div class="card-name">Shake</div>
+          <div class="card-desc">Saumon</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/24A.jpg" alt="Shake cheese" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  24A</div>
+          <div class="card-name">Shake cheese</div>
+          <div class="card-desc">Saumon fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/24B.jpg" alt="Cheese" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  24B</div>
+          <div class="card-name">Cheese</div>
+          <div class="card-desc">Fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/25.jpg" alt="Kappa maki" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  25</div>
+          <div class="card-name">Kappa maki</div>
+          <div class="card-desc">Concombre</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/25A.jpg" alt="Avocado" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  25A</div>
+          <div class="card-name">Avocado</div>
+          <div class="card-desc">Avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/26.jpg" alt="Oshinki" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  26</div>
+          <div class="card-name">Oshinki</div>
+          <div class="card-desc">Radis mariné</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/27A.jpg" alt="Neige saumon fromage" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  27A</div>
+          <div class="card-name">Neige</div>
+          <div class="card-desc">Saumon fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/27B.jpg" alt="Neige fromage" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  27B</div>
+          <div class="card-name">Neige</div>
+          <div class="card-desc">Fromage</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/27C.jpg" alt="Neige concombre avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  27C</div>
+          <div class="card-name">Neige</div>
+          <div class="card-desc">Concombre avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/28.jpg" alt="Printemps" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  28</div>
+          <div class="card-name">Printemps</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/29.jpg" alt="California saumon avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  29</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/29A.jpg" alt="California concombre avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  29A</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Concombre avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/30.jpg" alt="California thon cru avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  30</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Thon cru avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/30A.jpg" alt="California thon cuit avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  30A</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Thon cuit avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/31.jpg" alt="California surimi avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  31</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Surimi avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/M1.jpg" alt="Massago" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  M1</div>
+          <div class="card-name">Massago</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/M6.jpg" alt="Crousti" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  M6</div>
+          <div class="card-name">Crousti</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/34.jpg" alt="California tempura" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  34</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Tempura</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/35.jpg" alt="California royal" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  35</div>
+          <div class="card-name">California royal</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/19C.jpg" alt="California saumon avocat cheese" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  19C</div>
+          <div class="card-name">California</div>
+          <div class="card-desc">Saumon avocat cheese</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/13.jpg" alt="Sashimi saumon" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  13</div>
+          <div class="card-name">Sashimi saumon</div>
+          <div class="card-desc">4 pièces</div>
+          <span class="card-badge warn">⚠ Limité 1 portion/personne · +2€ supplémentaire</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ TEMAKI ═══════════════ -->
+  <section id="sec-temaki" class="section">
+    <div class="section-header">
+      <h2>Temaki</h2>
+      <span class="jp-label">手巻き</span>
+    </div>
+    <div class="note">Servis par <strong>1 pièce</strong></div>
+    <div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/36.jpg" alt="Temaki saumon avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  36</div>
+          <div class="card-name">Temaki</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/37.jpg" alt="Temaki thon avocat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  37</div>
+          <div class="card-name">Temaki</div>
+          <div class="card-desc">Thon avocat</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ SUSHIS ═══════════════ -->
+  <section id="sec-sushi" class="section">
+    <div class="section-header">
+      <h2>Sushis</h2>
+      <span class="jp-label">寿司</span>
+    </div>
+    <div class="note">Servis par <strong>2 pièces</strong></div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/16.jpg" alt="Maguro" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  16</div>
+          <div class="card-name">Maguro</div>
+          <div class="card-desc">Thon</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/17.jpg" alt="Shake" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  17</div>
+          <div class="card-name">Shake</div>
+          <div class="card-desc">Saumon</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/18.jpg" alt="Tai" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  18</div>
+          <div class="card-name">Tai</div>
+          <div class="card-desc">Daurade</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/21.jpg" alt="Avocado shake" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  21</div>
+          <div class="card-name">Avocado shake</div>
+          <div class="card-desc">Saumon avocat</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/22.jpg" alt="Ikura" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-num">  22</div>
+          <div class="card-name">Ikura</div>
+          <div class="card-desc">Œufs de saumon</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ DESSERTS ═══════════════ -->
+  <section id="sec-dessert" class="section">
+    <div class="section-header">
+      <h2>Desserts</h2>
+      <span class="jp-label">デザート</span>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/nougats.jpg" alt="Nougats" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Nougats</div>
+          <div class="card-desc">4 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/perle_coco.jpg" alt="Perle de coco" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Perle de coco</div>
+          <div class="card-desc">1 pièce</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/litchis.jpg" alt="Litchis" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Litchis</div>
+          <div class="card-desc">4 pièces</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/glace_vanille.jpg" alt="Glace vanille" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Glace vanille</div>
+          <div class="card-desc">1 boule</div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/glace_chocolat.jpg" alt="Glace chocolat" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Glace chocolat</div>
+          <div class="card-desc">1 boule</div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/glace_cafe.jpg" alt="Glace café" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Glace café</div>
+          <div class="card-desc">1 boule</div>
+          
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-placeholder"><img class="card-img" src="img/glace_fraise.jpg" alt="Glace fraise" onerror="this.parentNode.innerHTML=placeholderSVG()"></div>
+        <div class="card-body">
+          <div class="card-name">Glace fraise</div>
+          <div class="card-desc">1 boule</div>
+          
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Buffet à Volonté &nbsp;·&nbsp; <span>HOKIKO</span></p>
+</footer>
+
+<script>
+function placeholderSVG() {
+  return `<div style="width:100%;aspect-ratio:4/3;background:#f5efe6;display:flex;align-items:center;justify-content:center;"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c8a88a" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>`;
+}
+
+document.querySelectorAll('.card-img').forEach(img => {
+  img.addEventListener('error', function() {
+    this.parentNode.outerHTML = placeholderSVG();
+  });
+});
+
+const tabs = document.querySelectorAll('.nav-tab');
+const sections = document.querySelectorAll('.section');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('sec-' + tab.dataset.section).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
